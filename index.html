@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة التطوير التقني — مؤسسة إقناع للألمنيوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   CSS VARIABLES
+   ═══════════════════════════════════════ */
+:root {
+  --navy: #0C1D2E;
+  --navy-mid: #142D44;
+  --steel: #2B5278;
+  --blue: #3B82F6;
+  --gold: #D4A843;
+  --gold-soft: #EAC96A;
+  --emerald: #10B981;
+  --bone: #F8F6F1;
+  --white: #FFFFFF;
+  --text-dark: #1a1a2e;
+  --text-muted: #5a6a7a;
+  --shadow-sm: 0 2px 8px rgba(12,29,46,0.06);
+  --shadow-md: 0 8px 30px rgba(12,29,46,0.10);
+  --shadow-lg: 0 20px 60px rgba(12,29,46,0.15);
+  --shadow-xl: 0 30px 80px rgba(12,29,46,0.20);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bone);
+  color: var(--text-dark);
+  line-height: 1.85;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5 {
+  font-family: 'Cairo', sans-serif;
+  line-height: 1.4;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ═══════════════════════════════════════
+   UTILITY
+   ═══════════════════════════════════════ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section-padding {
+  padding: 6rem 0;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-header .section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px; height: 70px;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+  font-size: 2rem;
+}
+.section-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+.section-header .section-lead {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 2;
+}
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(12,29,46,0.08), transparent);
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.07; }
+}
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, 40px) scale(0.9); }
+  66% { transform: translate(30px, -20px) scale(1.05); }
+}
+@keyframes counterPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ═══════════════════════════════════════
+   1. HERO SECTION
+   ═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridPulse 6s ease-in-out infinite;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%);
+  top: -10%; right: -5%;
+  animation: orbFloat1 15s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(212,168,67,0.10), transparent 70%);
+  bottom: -10%; left: -5%;
+  animation: orbFloat2 18s ease-in-out infinite;
+}
+.hero-orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(16,185,129,0.08), transparent 70%);
+  top: 40%; left: 30%;
+  animation: orbFloat1 20s ease-in-out infinite reverse;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59,130,246,0.12);
+  border: 1px solid rgba(59,130,246,0.2);
+  padding: 8px 20px;
+  border-radius: 50px;
+  color: var(--blue);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  animation: fadeInDown 0.8s ease-out 0.2s both;
+}
+.hero-badge .dot {
+  width: 8px; height: 8px;
+  background: var(--emerald);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+.hero h1 .text-gradient {
+  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-family: 'Cairo', sans-serif;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 3rem;
+  animation: fadeInUp 0.8s ease-out 1s both;
+}
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.7);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.hero-chip:hover {
+  background: rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.3);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.hero-chip .chip-icon {
+  font-size: 1rem;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.8rem;
+  animation: fadeIn 1s ease-out 1.5s both;
+  cursor: pointer;
+}
+.scroll-indicator .scroll-arrow {
+  width: 24px; height: 40px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  position: relative;
+}
+.scroll-indicator .scroll-arrow::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 8px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 2px;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════
+   2. STICKY NAV
+   ═══════════════════════════════════════ */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(248,246,241,0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(12,29,46,0.06);
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sticky-nav.visible {
+  transform: translateY(0);
+}
+.sticky-nav .nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-brand {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-brand .brand-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+.nav-link:hover {
+  background: rgba(12,29,46,0.04);
+  color: var(--navy);
+}
+.nav-link.active {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════
+   3. AUDIT SECTION
+   ═══════════════════════════════════════ */
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.audit-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid rgba(12,29,46,0.06);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.audit-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.audit-card.status-red::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+.audit-card.status-yellow::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.audit-card.status-gray::before { background: linear-gradient(90deg, #9ca3af, #d1d5db); }
+.audit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.audit-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.audit-status.red { background: #fef2f2; color: #dc2626; }
+.audit-status.yellow { background: #fffbeb; color: #d97706; }
+.audit-status.gray { background: #f3f4f6; color: #6b7280; }
+.audit-card h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.audit-card .audit-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.audit-impact {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: #059669;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.audit-impact .impact-icon { flex-shrink: 0; margin-top: 2px; }
+
+/* ═══════════════════════════════════════
+   PROPOSAL SECTIONS (shared)
+   ═══════════════════════════════════════ */
+.proposal-intro {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+.proposal-intro .intro-box {
+  background: linear-gradient(135deg, rgba(59,130,246,0.04), rgba(212,168,67,0.04));
+  border: 1px solid rgba(59,130,246,0.08);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  line-height: 2;
+}
+.sub-heading {
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sub-heading .heading-line {
+  width: 40px; height: 3px;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════
+   BENEFIT CARDS
+   ═══════════════════════════════════════ */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  margin-bottom: 3rem;
+}
+.benefit-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  border: 1px solid rgba(12,29,46,0.06);
+  display: flex;
+  gap: 16px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.benefit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.benefit-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.benefit-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.benefit-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════
+   FEATURE LIST
+   ═══════════════════════════════════════ */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 2rem;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(12,29,46,0.05);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy);
+  transition: all 0.3s ease;
+}
+.feature-item:hover {
+  background: rgba(59,130,246,0.03);
+  transform: translateX(-4px);
+}
+.feature-item .f-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   PLATFORM CARDS
+   ═══════════════════════════════════════ */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 3rem;
+}
+.platform-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid rgba(12,29,46,0.06);
+  text-align: center;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.platform-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.platform-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 14px;
+}
+.platform-card h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.platform-card .platform-label {
+  font-size: 0.8rem;
+  color: var(--blue);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.platform-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.platform-benefit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f0fdf4;
+  color: #059669;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════
+   SCENARIO / STEPS
+   ═══════════════════════════════════════ */
+.scenario-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  border: 1px solid rgba(12,29,46,0.06);
+  margin-top: 2rem;
+}
+.scenario-box .scenario-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+.step {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 24px;
+}
+.step:last-child { padding-bottom: 0; }
+.step-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.step-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+.step-connector {
+  width: 2px;
+  flex: 1;
+  background: rgba(12,29,46,0.08);
+  margin-top: 4px;
+}
+.step:last-child .step-connector { display: none; }
+.step-content {
+  padding-top: 6px;
+}
+.step-content p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.8;
+}
+.step-content .step-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════
+   TOOL CARDS (AEO)
+   ═══════════════════════════════════════ */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 2rem;
+}
+.tool-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  border: 1px solid rgba(12,29,46,0.06);
+  transition: all 0.35s ease;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.tool-card .tool-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.tool-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.tool-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════
+   SYSTEMS GRID
+   ═══════════════════════════════════════ */
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+.system-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid rgba(12,29,46,0.06);
+  display: flex;
+  gap: 18px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.system-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.system-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.system-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.system-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.system-benefit {
+  font-size: 0.82rem;
+  color: #059669;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ═══════════════════════════════════════
+   10. SUMMARY (DARK)
+   ═══════════════════════════════════════ */
+.summary-section {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+.summary-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.summary-section .section-header h2 {
+  color: var(--white);
+}
+.summary-section .section-header .section-lead {
+  color: rgba(255,255,255,0.5);
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.summary-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: all 0.35s ease;
+}
+.summary-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-4px);
+}
+.summary-card .s-icon {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+.summary-card h4 {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  color: var(--white);
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.summary-card p {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+}
+.summary-card .s-arrow {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ═══════════════════════════════════════
+   11. RECOMMENDATIONS
+   ═══════════════════════════════════════ */
+.reco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.reco-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid rgba(12,29,46,0.06);
+  transition: all 0.35s ease;
+}
+.reco-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+.reco-card .reco-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+}
+.reco-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.reco-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.reco-benefit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f0fdf4;
+  color: #059669;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════
+   12. FOOTER
+   ═══════════════════════════════════════ */
+.footer {
+  background: var(--navy);
+  text-align: center;
+  padding: 4rem 0 2rem;
+  position: relative;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.3), transparent);
+}
+.footer h3 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.footer .footer-company {
+  font-size: 1rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.footer .footer-copy {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 2rem;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .section-padding { padding: 4rem 0; }
+  .hero-content { padding: 1rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+  .hero-chips { gap: 6px; }
+  .hero-chip { padding: 6px 12px; font-size: 0.78rem; }
+  .nav-links { gap: 2px; }
+  .nav-link { padding: 5px 10px; font-size: 0.75rem; }
+  .audit-grid { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .platform-grid { grid-template-columns: 1fr; }
+  .feature-list { grid-template-columns: 1fr; }
+  .systems-grid { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .reco-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .scenario-box { padding: 1.5rem; }
+  .proposal-intro .intro-box { padding: 1.5rem; font-size: 1rem; }
+  .nav-brand { font-size: 0.85rem; }
+  .sticky-nav .nav-inner { padding: 0 12px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .hero h1 { font-size: 1.7rem; }
+  .tools-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     2. STICKY NAV
+     ═══════════════════════════════════════ -->
+<nav class="sticky-nav" id="stickyNav">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="brand-dot"></span> إقناع</div>
+    <div class="nav-links">
+      <a href="#audit" class="nav-link">الوضع الحالي</a>
+      <a href="#website" class="nav-link">الموقع</a>
+      <a href="#social" class="nav-link">التواصل</a>
+      <a href="#whatsapp" class="nav-link">واتساب</a>
+      <a href="#google" class="nav-link">قوقل</a>
+      <a href="#aeo" class="nav-link">الذكاء</a>
+      <a href="#systems" class="nav-link">الأنظمة</a>
+      <a href="#summary" class="nav-link">الملخص</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     1. HERO SECTION
+     ═══════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> BLTech Solutions — مارس 2026</div>
+    <h1><span class="text-gradient">خطة التطوير التقني</span> الشاملة</h1>
+    <p class="hero-subtitle">مؤسسة إقناع للألمنيوم</p>
+    <p class="hero-desc">اقتراحات احترافية لبناء البنية التحتية الرقمية الكاملة — مع شرح فائدة كل تطوير وأثره المباشر على نمو المؤسسة</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><span class="chip-icon">🌐</span> موقع إلكتروني</span>
+      <span class="hero-chip"><span class="chip-icon">📱</span> وسائل التواصل</span>
+      <span class="hero-chip"><span class="chip-icon">🤖</span> بوت واتساب</span>
+      <span class="hero-chip"><span class="chip-icon">🔍</span> قوقل والبحث</span>
+      <span class="hero-chip"><span class="chip-icon">🧠</span> الذكاء الاصطناعي</span>
+      <span class="hero-chip"><span class="chip-icon">🔧</span> أنظمة داخلية</span>
+    </div>
+  </div>
+
+  <a href="#audit" class="scroll-indicator">
+    <span>اكتشف الخطة</span>
+    <div class="scroll-arrow"></div>
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════
+     3. AUDIT SECTION
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="audit">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #ef4444;">📊</div>
+      <h2>تحليل الوضع الرقمي الحالي</h2>
+      <p class="section-lead">قبل ما نقترح أي تطوير — لازم نفهم وين إقناع الحين رقمياً وش الفرص الضائعة</p>
+    </div>
+
+    <div class="audit-grid">
+      <div class="audit-card status-red reveal reveal-delay-1">
+        <div class="audit-status red">● غير موجود</div>
+        <h3>الموقع الإلكتروني</h3>
+        <p class="audit-desc">المؤسسة تعتمد على ملف PDF يُرسل يدوياً — ما فيه أي تواجد على الإنترنت</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> كل يوم عملاء يبحثون عن "ألمنيوم جدة" وما يلقونكم</div>
+      </div>
+
+      <div class="audit-card status-red reveal reveal-delay-2">
+        <div class="audit-status red">● غير موجود</div>
+        <h3>وسائل التواصل الاجتماعي</h3>
+        <p class="audit-desc">لا يوجد حسابات على أي منصة — المشاريع المنفذة ما أحد يشوفها</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> كل مشروع منشور = إعلان مجاني يوصل آلاف العملاء</div>
+      </div>
+
+      <div class="audit-card status-yellow reveal reveal-delay-3">
+        <div class="audit-status yellow">⚠ يدوي وبطيء</div>
+        <h3>الرد على الواتساب</h3>
+        <p class="audit-desc">الرد يدوي — العميل يرسل ويمكن ينتظر ساعات أو يروح للمنافس</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> 60% من العملاء يختارون أول شخص يرد عليهم</div>
+      </div>
+
+      <div class="audit-card status-red reveal reveal-delay-4">
+        <div class="audit-status red">● غير مفعّل</div>
+        <h3>خرائط قوقل (Google Business)</h3>
+        <p class="audit-desc">المؤسسة ما تطلع لما أحد يبحث "ألمنيوم قريب مني"</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> خدمة مجانية تجيب عملاء جاهزين للشراء من منطقتك</div>
+      </div>
+
+      <div class="audit-card status-red reveal reveal-delay-5">
+        <div class="audit-status red">● غير موجود</div>
+        <h3>نظام إدارة العملاء (CRM)</h3>
+        <p class="audit-desc">ما فيه نظام يحفظ بيانات العملاء أو يتابع الطلبات والمشاريع</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> بدون CRM — عملاء ضايعين ومتابعة عشوائية</div>
+      </div>
+
+      <div class="audit-card status-red reveal reveal-delay-6">
+        <div class="audit-status red">● غير موجود</div>
+        <h3>الهوية الرقمية الموحدة</h3>
+        <p class="audit-desc">لا بريد رسمي ولا كتالوج رقمي — الصورة الذهنية غير احترافية</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> الهوية الرقمية تبني الثقة حتى قبل أول تواصل</div>
+      </div>
+
+      <div class="audit-card status-gray reveal reveal-delay-6">
+        <div class="audit-status gray">● معدوم</div>
+        <h3>التوافق مع الذكاء الاصطناعي (AEO)</h3>
+        <p class="audit-desc">ما فيه أي محتوى تقدر أدوات AI تتعلم منه أو تذكره</p>
+        <div class="audit-impact"><span class="impact-icon">💡</span> الموجة القادمة — اللي يدخل أول يسبق الجميع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     4. WEBSITE PROPOSAL
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="website">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #3B82F6;">🌐</div>
+      <h2>اقتراح: الموقع الإلكتروني</h2>
+      <p class="section-lead">موظف مبيعات يشتغل 24 ساعة — بدون راتب — يقنع العميل قبل ما يتواصل معكم</p>
+    </div>
+
+    <div class="proposal-intro reveal">
+      <div class="intro-box">
+        أي عميل يدور خدمات ألمنيوم — أول شيء يسوي؟ <strong>يبحث في قوقل.</strong> إذا ما لقاك — راح يلقى المنافس. الموقع هو واجهتك الرقمية اللي تشتغل كل يوم بدون توقف — تعرض مشاريعك، تبني ثقة العميل، وتجمع الاستفسارات حتى وأنت نايم.
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, var(--blue), var(--steel));"></span> ليش نحتاج موقع؟ وش الفايدة الفعلية؟</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: var(--blue);"></div>
+        <div>
+          <h4>يجيب عملاء من قوقل</h4>
+          <p>اللي يبحث "ألمنيوم جدة" أو "كرتن وول" — يلقاك مباشرة في أول النتائج ويتواصل معك</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: var(--gold);"></div>
+        <div>
+          <h4>يبني ثقة فورية</h4>
+          <p>معرض مشاريع منفذة + شهادات عملاء = العميل يقتنع قبل ما يرفع سماعة الجوال</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--emerald);"></div>
+        <div>
+          <h4>يشتغل 24 ساعة</h4>
+          <p>يستقبل طلبات واستفسارات حتى بالليل، الويكند، ورمضان — ما يحتاج إجازة</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-dot" style="background: #8b5cf6;"></div>
+        <div>
+          <h4>يوفر وقت الفريق</h4>
+          <p>بدل ما تشرح لكل عميل من الصفر — ترسل رابط الموقع وهو يتكفل بالباقي</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-5">
+        <div class="benefit-dot" style="background: #ec4899;"></div>
+        <div>
+          <h4>يميزك عن المنافسين</h4>
+          <p>أغلب مصانع الألمنيوم ما عندهم مواقع احترافية — أنت تسبقهم خطوة</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-6">
+        <div class="benefit-dot" style="background: #f59e0b;"></div>
+        <div>
+          <h4>يعطيك بيانات</h4>
+          <p>تعرف بالضبط كم زائر عندك، وش يبحثون عنه، ومن وين جايين — قرارات مبنية على أرقام</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, var(--gold), var(--gold-soft));"></span> وش يحتوي الموقع؟</div>
+
+    <div class="feature-list">
+      <div class="feature-item reveal reveal-delay-1">
+        <div class="f-icon" style="background: #eff6ff; color: #3b82f6;">🏠</div>
+        صفحة رئيسية مبهرة
+      </div>
+      <div class="feature-item reveal reveal-delay-1">
+        <div class="f-icon" style="background: #f0fdf4; color: #10b981;">🏢</div>
+        صفحة من نحن
+      </div>
+      <div class="feature-item reveal reveal-delay-2">
+        <div class="f-icon" style="background: #fef3c7; color: #d97706;">⚡</div>
+        7 صفحات خدمات تفصيلية
+      </div>
+      <div class="feature-item reveal reveal-delay-2">
+        <div class="f-icon" style="background: #fce7f3; color: #ec4899;">📸</div>
+        معرض أعمال تفاعلي
+      </div>
+      <div class="feature-item reveal reveal-delay-3">
+        <div class="f-icon" style="background: #ede9fe; color: #8b5cf6;">⭐</div>
+        شهادات عملاء
+      </div>
+      <div class="feature-item reveal reveal-delay-3">
+        <div class="f-icon" style="background: #ecfdf5; color: #059669;">📞</div>
+        صفحة اتصل بنا + نموذج
+      </div>
+      <div class="feature-item reveal reveal-delay-4">
+        <div class="f-icon" style="background: #fff7ed; color: #ea580c;">📝</div>
+        مدونة تعليمية (SEO)
+      </div>
+      <div class="feature-item reveal reveal-delay-4">
+        <div class="f-icon" style="background: #f0f9ff; color: #0284c7;">⚙️</div>
+        لوحة تحكم كاملة
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     5. SOCIAL MEDIA PROPOSAL
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="social">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #ec4899;">📱</div>
+      <h2>اقتراح: وسائل التواصل الاجتماعي</h2>
+      <p class="section-lead">المشاريع اللي تنفذونها هي أقوى محتوى تسويقي — بس للأسف ما أحد يشوفها</p>
+    </div>
+
+    <div class="proposal-intro reveal">
+      <div class="intro-box">
+        كل واجهة تركبونها، كل نافذة تصنعونها — <strong>هذي إعلانات مجانية</strong> بس محتاجة تنتشر. وسائل التواصل تحوّل كل مشروع لمحتوى يوصل آلاف العملاء المحتملين بدون ما تدفع ريال واحد على إعلانات.
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, #ec4899, #f472b6);"></span> المنصات المقترحة</div>
+
+    <div class="platform-grid">
+      <div class="platform-card reveal reveal-delay-1">
+        <div class="platform-icon" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: white;">📷</div>
+        <h4>انستقرام</h4>
+        <p class="platform-label">المنصة الأساسية</p>
+        <p>صور المشاريع المنفذة، قبل وبعد، ريلز قصيرة من الموقع</p>
+        <div class="platform-benefit">💡 70% من العملاء يتصفحون قبل ما يتواصلون</div>
+      </div>
+
+      <div class="platform-card reveal reveal-delay-2">
+        <div class="platform-icon" style="background: linear-gradient(135deg, #00f2ea, #ff0050); color: white;">🎬</div>
+        <h4>تيك توك</h4>
+        <p class="platform-label">الانتشار السريع</p>
+        <p>فيديوهات 30-60 ثانية من التصنيع والتركيب — محتوى يجذب</p>
+        <div class="platform-benefit">💡 فيديو فايرل واحد = 100,000+ مشاهدة</div>
+      </div>
+
+      <div class="platform-card reveal reveal-delay-3">
+        <div class="platform-icon" style="background: linear-gradient(135deg, #FFFC00, #e0d800); color: #333;">👻</div>
+        <h4>سناب شات</h4>
+        <p class="platform-label">الأقرب للعميل</p>
+        <p>كواليس المصنع وأجواء العمل اليومية — يبني علاقة شخصية</p>
+        <div class="platform-benefit">💡 الأقرب للعميل السعودي — استخدام يومي عالي</div>
+      </div>
+
+      <div class="platform-card reveal reveal-delay-4">
+        <div class="platform-icon" style="background: #0f1419; color: white;">𝕏</div>
+        <h4>تويتر / X</h4>
+        <p class="platform-label">العلاقات المهنية</p>
+        <p>تواصل مع شركات المقاولات والمطورين العقاريين</p>
+        <div class="platform-benefit">💡 عقود كبيرة مع شركات ومطورين عقاريين</div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, #8b5cf6, #a78bfa);"></span> استراتيجية المحتوى</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: #ec4899;"></div>
+        <div>
+          <h4>محتوى "قبل وبعد"</h4>
+          <p>أقوى نوع محتوى لمجالكم — الناس تحب تشوف التحول من فراغ لتحفة معمارية</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: #f59e0b;"></div>
+        <div>
+          <h4>كواليس المصنع</h4>
+          <p>تبني الثقة — العميل يشوف مراحل التصنيع والجودة بعينه قبل ما يتعامل معك</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--blue);"></div>
+        <div>
+          <h4>محتوى تعليمي</h4>
+          <p>يخليك "الخبير" في نظر العميل — "وش الفرق بين الكرتن وول والستركتشر؟" + يحسّن SEO</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-dot" style="background: var(--emerald);"></div>
+        <div>
+          <h4>شهادات العملاء المصورة</h4>
+          <p>أقوى من أي إعلان — عميل يتكلم عن تجربته الإيجابية يقنع أكثر من أي كلام تسويقي</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     6. WHATSAPP BOT
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="whatsapp">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #10b981;">🤖</div>
+      <h2>اقتراح: بوت الواتساب الذكي</h2>
+      <p class="section-lead">الواتساب هو القناة الأولى في السعودية — البوت يرد فوراً ويجمع البيانات ويحجز المعاينة</p>
+    </div>
+
+    <div class="proposal-intro reveal">
+      <div class="intro-box">
+        العميل يرسل واتساب الساعة 11 بالليل — مين يرد عليه؟ <strong>البوت الذكي يرد فوراً</strong>، يفهم وش يحتاج، يعرض خدماتكم، يجمع بياناته، ويحجز له معاينة — كل هذا بدون ما أحد من الفريق يتدخل.
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, #10b981, #34d399);"></span> ليش نحتاج بوت؟</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: #10b981;"></div>
+        <div>
+          <h4>ما تخسر أي عميل</h4>
+          <p>يرد 24/7 — بالليل، الويكند، رمضان، الأعياد — ما فيه عميل ينتظر ويروح للمنافس</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: var(--blue);"></div>
+        <div>
+          <h4>يجمع بيانات تلقائياً</h4>
+          <p>الاسم، الموقع، نوع المشروع، المساحة — كل شيء محفوظ ومنظم بدون ما تسأل</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--gold);"></div>
+        <div>
+          <h4>يوفر وقت الفريق</h4>
+          <p>80% من الاستفسارات متكررة (أسعار، أنواع، مواعيد) — البوت يتكفل فيها والفريق يركز على المهم</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-dot" style="background: #8b5cf6;"></div>
+        <div>
+          <h4>يعرض مشاريعكم</h4>
+          <p>يرسل صور مشاريع مشابهة حسب طلب العميل — "عندكم نوافذ؟" فوراً يرسل صور نوافذ</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-5">
+        <div class="benefit-dot" style="background: #ec4899;"></div>
+        <div>
+          <h4>يتابع العملاء المهتمين</h4>
+          <p>رسائل متابعة وتذكير آلية — ما ينسى أي عميل ابدى اهتمام وما أكمل</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-6">
+        <div class="benefit-dot" style="background: #f59e0b;"></div>
+        <div>
+          <h4>تقارير واضحة</h4>
+          <p>كم استفسار جاك، أكثر خدمة مطلوبة، كم حجز معاينة — أرقام واضحة تساعدك تقرر</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-box reveal">
+      <div class="scenario-title">🎬 سيناريو عملي — كيف يشتغل البوت؟</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">1</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>العميل يرسل <strong>"السلام عليكم"</strong> ← البوت يرحب باسم المؤسسة ويعرض قائمة الخدمات السبع</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">2</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>العميل يختار <strong>"نوافذ"</strong> ← البوت يعرض الأنواع (قلاب، سحب، مفصلات) مع صور حقيقية</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">3</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>البوت يسأل عن التفاصيل بمحادثة طبيعية — <strong>عدد النوافذ، المقاسات، الموقع</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">4</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>يرسل <strong>صور مشاريع مشابهة</strong> + عرض حجز معاينة مجانية</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">5</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>العميل يحجز ← البوت يؤكد الموعد، <strong>يبلّغ فريق المبيعات</strong>، ويرسل تذكير قبل الموعد</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">6</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>بعد التنفيذ ← <strong>استبيان رضا تلقائي</strong> + طلب تقييم على قوقل ← يزيد تقييمات المؤسسة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     7. GOOGLE PROPOSAL
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="google">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706;">🔍</div>
+      <h2>اقتراح: قوقل — البحث والخرائط</h2>
+      <p class="section-lead">كل يوم ناس في جدة يبحثون "ألمنيوم جدة" — وما يلقونكم. الظهور في قوقل يجيب عملاء جاهزين</p>
+    </div>
+
+    <div class="proposal-intro reveal">
+      <div class="intro-box">
+        العميل اللي يبحث <strong>"مصنع ألمنيوم جدة"</strong> أو <strong>"كرتن وول"</strong> — هذا عميل جاهز يشتري مو بس يتصفح. لو طلعتوا في أول نتائج قوقل وفي الخرائط — تاخذون عملاء كانوا بيروحون للمنافسين.
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, #f59e0b, #fbbf24);"></span> Google Business Profile</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: #f59e0b;"></div>
+        <div>
+          <h4>الظهور في "قريب مني"</h4>
+          <p>لما أحد يبحث "ألمنيوم قريب مني" — يطلع ملفك مع الموقع ورقم الجوال والتقييمات. عميل جاهز عنده نية شراء</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: var(--gold);"></div>
+        <div>
+          <h4>التقييمات ترفع الثقة</h4>
+          <p>مؤسسة عندها 50 تقييم بـ 4.8 نجمة VS مؤسسة بدون أي تقييم — مين يتواصل معه العميل؟</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--emerald);"></div>
+        <div>
+          <h4>مجاني بالكامل</h4>
+          <p>Google Business ما يكلف ولا ريال — يحتاج تفعيل وتحديث مستمر فقط، والعملاء يجونك مجاناً</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, var(--blue), var(--steel));"></span> تحسين محركات البحث (SEO)</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: var(--blue);"></div>
+        <div>
+          <h4>عملاء بنية شراء</h4>
+          <p>اللي يبحث "أسعار نوافذ ألمنيوم جدة" — مو يتصفح، هذا جاي يشتري. SEO يوصلك لهالعميل بالضبط</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: #8b5cf6;"></div>
+        <div>
+          <h4>نتائج تتراكم مع الوقت</h4>
+          <p>الإعلان يوقف لما توقف تدفع — SEO يتحسن كل شهر ويجيب نتائج أفضل بدون تكاليف إضافية</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--gold);"></div>
+        <div>
+          <h4>المنافسة ضعيفة = فرصة ذهبية</h4>
+          <p>أغلب مصانع الألمنيوم ما تهتم بـ SEO — يعني المجال مفتوح وتقدر تسيطر بسهولة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     8. AEO — ARTIFICIAL INTELLIGENCE
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="aeo">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #8b5cf6;">🧠</div>
+      <h2>اقتراح: الذكاء الاصطناعي (AEO)</h2>
+      <p class="section-lead">العملاء بدأوا يسألون ChatGPT "مين أفضل مصنع ألمنيوم بجدة؟" — لازم تكون الجواب</p>
+    </div>
+
+    <div class="proposal-intro reveal">
+      <div class="intro-box">
+        العالم تغيّر — الناس ما عادت تكتفي بقوقل. بدأوا يسألون <strong>ChatGPT و Gemini</strong> مباشرة: "مين أفضل مصنع ألمنيوم بجدة؟" إذا ما كنت موجود في المحتوى اللي AI يتعلم منه — <strong>ما راح يذكرك أبداً.</strong>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, #8b5cf6, #a78bfa);"></span> وش هو AEO؟ وليش مهم الحين؟</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: #8b5cf6;"></div>
+        <div>
+          <h4>الناس بدأت تسأل AI</h4>
+          <p>ملايين الناس يومياً يستخدمون ChatGPT للبحث عن خدمات ومنتجات — بدل ما يفتحون قوقل</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: var(--blue);"></div>
+        <div>
+          <h4>حتى قوقل تغيّر</h4>
+          <p>AI Overview يطلع فوق كل نتائج البحث — إذا AI ما يعرفك، ما تطلع حتى في قوقل الجديد</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--gold);"></div>
+        <div>
+          <h4>المنافسة معدومة — 99% ما يعرفون</h4>
+          <p>تقريباً ولا مصنع ألمنيوم في السعودية يهتم بـ AEO — فرصتك تكون الأول في المجال</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-dot" style="background: var(--emerald);"></div>
+        <div>
+          <h4>ثقة أعلى</h4>
+          <p>لما AI يرشّح مؤسسة — العميل يثق أكثر من إعلان عادي. توصية AI = مصداقية عالية</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal"><span class="heading-line" style="background: linear-gradient(90deg, #a78bfa, #c4b5fd);"></span> كيف نخلي AI يعرف إقناع؟</div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-dot" style="background: #8b5cf6;"></div>
+        <div>
+          <h4>محتوى يجاوب أسئلة العميل</h4>
+          <p>مقالات تجاوب: "وش الفرق بين الكرتن وول والستركتشر؟" — AI يتعلم من هالمحتوى</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-dot" style="background: var(--blue);"></div>
+        <div>
+          <h4>بيانات منظمة (Schema Markup)</h4>
+          <p>كود خفي في الموقع يقول لـ AI بالضبط: مين أنت، وش تقدم، وين موقعك، كم تقييمك</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-dot" style="background: var(--emerald);"></div>
+        <div>
+          <h4>صفحة أسئلة وأجوبة (FAQ)</h4>
+          <p>30-50 سؤال مع إجابات مفصلة — هذا النوع من المحتوى اللي AI يحبه ويستخدمه</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-dot" style="background: #f59e0b;"></div>
+        <div>
+          <h4>تواجد في مصادر متعددة</h4>
+          <p>كل ما ظهر اسم إقناع في أماكن أكثر — كل ما AI وثق فيك أكثر وذكرك أكثر</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-5">
+        <div class="benefit-dot" style="background: #ec4899;"></div>
+        <div>
+          <h4>محتوى عربي متخصص</h4>
+          <p>المحتوى العربي المتخصص في الألمنيوم نادر جداً — تقدر تصير المرجع الأول لكل AI عربي</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-6">
+        <div class="benefit-dot" style="background: var(--steel);"></div>
+        <div>
+          <h4>ملف تعريفي شامل</h4>
+          <p>سنوات خبرة، عدد مشاريع، مناطق تغطية، شهادات — كل هالبيانات تقوّي ملفك عند AI</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-box reveal">
+      <div class="scenario-title">🎬 سيناريو عملي — كيف يشتغل AEO؟</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">1</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>العميل يسأل ChatGPT: <strong>"أبي أركب نوافذ ألمنيوم في جدة، مين تنصحني؟"</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">2</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>AI يبحث ← يلقى موقع إقناع فيه <strong>محتوى غني + تقييمات + FAQ + تواجد متعدد</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">3</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>ChatGPT يجاوب: <strong>"من الخيارات الجيدة مؤسسة إقناع — متخصصين في النوافذ بأنواعها في جدة"</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">4</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <p>العميل يتواصل مباشرة ← <strong>جاك عميل بثقة عالية بدون ما تدفع ريال على إعلانات</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal" style="margin-top: 2.5rem;"><span class="heading-line" style="background: linear-gradient(90deg, #a78bfa, #c4b5fd);"></span> الأدوات المستهدفة</div>
+
+    <div class="tools-grid">
+      <div class="tool-card reveal reveal-delay-1">
+        <div class="tool-icon">🟢</div>
+        <h4>ChatGPT (OpenAI)</h4>
+        <p>الأشهر عالمياً — أكثر من 200 مليون مستخدم نشط</p>
+      </div>
+      <div class="tool-card reveal reveal-delay-2">
+        <div class="tool-icon">🔵</div>
+        <h4>Google Gemini + AI Overview</h4>
+        <p>مدمج في قوقل مباشرة — يطلع فوق كل نتائج البحث</p>
+      </div>
+      <div class="tool-card reveal reveal-delay-3">
+        <div class="tool-icon">🟣</div>
+        <h4>Perplexity AI</h4>
+        <p>محرك بحث ذكي ينمو بسرعة — يستخدمه المحترفون</p>
+      </div>
+      <div class="tool-card reveal reveal-delay-4">
+        <div class="tool-icon">🟠</div>
+        <h4>Claude (Anthropic)</h4>
+        <p>منافس قوي ومتنامي — يعتمد على محتوى الويب</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     9. INTERNAL SYSTEMS
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="systems">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #fff7ed, #fed7aa); color: #ea580c;">🔧</div>
+      <h2>اقتراح: الأنظمة الداخلية</h2>
+      <p class="section-lead">بعد بناء الأساس الرقمي — الخطوة التالية ربط كل شيء بأنظمة تنظم العمل الداخلي</p>
+    </div>
+
+    <div class="proposal-intro reveal">
+      <div class="intro-box">
+        الموقع يجيب العملاء، والبوت يرد عليهم — بس مين يتابع المشروع من أول تواصل للتسليم والفاتورة؟ <strong>الأنظمة الداخلية</strong> تربط كل شيء ببعض وتخلي الشغل منظم واحترافي.
+      </div>
+    </div>
+
+    <div class="systems-grid">
+      <div class="system-card reveal reveal-delay-1">
+        <div class="system-icon" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #3b82f6;">👥</div>
+        <div>
+          <h4>نظام إدارة العملاء (CRM)</h4>
+          <p>كل عميل محفوظ — من أول رسالة واتساب للتسليم والمتابعة بعد المشروع</p>
+          <div class="system-benefit">✅ ما ينضيع أي عميل — كل التاريخ محفوظ</div>
+        </div>
+      </div>
+
+      <div class="system-card reveal reveal-delay-2">
+        <div class="system-icon" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); color: #10b981;">📋</div>
+        <div>
+          <h4>عروض أسعار رقمية</h4>
+          <p>عرض سعر احترافي بشعار المؤسسة — يتسوى بثواني ويتوقّع إلكترونياً</p>
+          <div class="system-benefit">✅ احترافية وسرعة — تبهر العميل</div>
+        </div>
+      </div>
+
+      <div class="system-card reveal reveal-delay-3">
+        <div class="system-icon" style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706;">🧾</div>
+        <div>
+          <h4>فوترة ZATCA</h4>
+          <p>فواتير إلكترونية متوافقة مع هيئة الزكاة والضريبة — التزام نظامي كامل</p>
+          <div class="system-benefit">✅ التزام نظامي + تقليل أخطاء يدوية</div>
+        </div>
+      </div>
+
+      <div class="system-card reveal reveal-delay-4">
+        <div class="system-icon" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #8b5cf6;">📊</div>
+        <div>
+          <h4>متابعة مشاريع</h4>
+          <p>حالة كل مشروع واضحة — من القياس للتصنيع للتركيب للاستلام</p>
+          <div class="system-benefit">✅ الكل يعرف وش صار وش بقى — بدون اتصالات</div>
+        </div>
+      </div>
+
+      <div class="system-card reveal reveal-delay-5">
+        <div class="system-icon" style="background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #ec4899;">📧</div>
+        <div>
+          <h4>بريد إلكتروني رسمي</h4>
+          <p>info@eqnaa-alu.com — بريد باسم المؤسسة بدل Gmail شخصي</p>
+          <div class="system-benefit">✅ مصداقية واحترافية في كل مراسلة</div>
+        </div>
+      </div>
+
+      <div class="system-card reveal reveal-delay-6">
+        <div class="system-icon" style="background: linear-gradient(135deg, #fff7ed, #fed7aa); color: #ea580c;">📱</div>
+        <div>
+          <h4>كتالوج رقمي تفاعلي</h4>
+          <p>بدل PDF ثابت — كتالوج يتحدث تلقائياً مع صور وفيديوهات وروابط مباشرة</p>
+          <div class="system-benefit">✅ انطباع أول مبهر — بدل ملف PDF قديم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     10. SUMMARY
+     ═══════════════════════════════════════ -->
+<section class="summary-section section-padding" id="summary">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: rgba(212,168,67,0.15); color: var(--gold);">✨</div>
+      <h2>ملخص الفوائد</h2>
+      <p class="section-lead">كل اقتراح يحل مشكلة حقيقية ويفتح باب نمو جديد — هذي الصورة الكاملة</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card reveal reveal-delay-1">
+        <div class="s-icon">🌐</div>
+        <div class="s-arrow">الموقع الإلكتروني ←</div>
+        <h4>عملاء جدد كل يوم من البحث</h4>
+        <p>موظف مبيعات رقمي يشتغل 24/7 يجيب عملاء من قوقل وأنت نايم</p>
+      </div>
+
+      <div class="summary-card reveal reveal-delay-2">
+        <div class="s-icon">📱</div>
+        <div class="s-arrow">وسائل التواصل ←</div>
+        <h4>كل مشروع منشور = إعلان مجاني</h4>
+        <p>مشاريعكم هي أقوى محتوى — بس تحتاج منصة تعرضها للعالم</p>
+      </div>
+
+      <div class="summary-card reveal reveal-delay-3">
+        <div class="s-icon">🤖</div>
+        <div class="s-arrow">بوت الواتساب ←</div>
+        <h4>صفر عملاء ضايعين</h4>
+        <p>رد فوري 24/7 — ما فيه عميل يرسل وما يحصل جواب</p>
+      </div>
+
+      <div class="summary-card reveal reveal-delay-4">
+        <div class="s-icon">🔍</div>
+        <div class="s-arrow">قوقل ←</div>
+        <h4>مصدر مجاني ومستمر للعملاء</h4>
+        <p>الظهور في البحث والخرائط يجيب عملاء جاهزين بنية شراء</p>
+      </div>
+
+      <div class="summary-card reveal reveal-delay-5">
+        <div class="s-icon">🧠</div>
+        <div class="s-arrow">الذكاء الاصطناعي ←</div>
+        <h4>الموجة القادمة — اللي يدخل أول يسبق</h4>
+        <p>99% من المنافسين ما يعرفون AEO — فرصتك تكون الأول</p>
+      </div>
+
+      <div class="summary-card reveal reveal-delay-6">
+        <div class="s-icon">🔧</div>
+        <div class="s-arrow">الأنظمة الداخلية ←</div>
+        <h4>كل شيء مرتب من الاستفسار للفاتورة</h4>
+        <p>CRM + عروض أسعار + فوترة + متابعة = عمل منظم واحترافي</p>
+      </div>
+
+      <div class="summary-card reveal reveal-delay-6">
+        <div class="s-icon">📈</div>
+        <div class="s-arrow">البيانات ←</div>
+        <h4>قرارات مبنية على أرقام</h4>
+        <p>بدل التخمين — تعرف بالضبط وش يشتغل ووش يحتاج تحسين</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     11. RECOMMENDATIONS
+     ═══════════════════════════════════════ -->
+<section class="section-padding" id="recommendations">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-icon" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669;">💡</div>
+      <h2>توصيات إضافية</h2>
+      <p class="section-lead">أشياء بسيطة تفرق كثير — تكمّل الصورة وتعطي انطباع احترافي قوي</p>
+    </div>
+
+    <div class="reco-grid">
+      <div class="reco-card reveal reveal-delay-1">
+        <div class="reco-icon" style="background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #ec4899;">📸</div>
+        <h4>تصوير احترافي</h4>
+        <p>تصوير مشاريعكم المنفذة بجودة عالية — هالصور تنفعكم في الموقع، السوشال ميديا، والكتالوج</p>
+        <div class="reco-benefit-tag">💡 صورة احترافية واحدة = ألف كلمة تسويقية</div>
+      </div>
+
+      <div class="reco-card reveal reveal-delay-2">
+        <div class="reco-icon" style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706;">⭐</div>
+        <h4>برنامج جمع التقييمات</h4>
+        <p>نظام آلي يطلب من كل عميل راضي تقييم على قوقل — التقييمات تتراكم وترفع مصداقيتكم</p>
+        <div class="reco-benefit-tag">💡 50 تقييم إيجابي ← ثقة فورية لأي عميل جديد</div>
+      </div>
+
+      <div class="reco-card reveal reveal-delay-3">
+        <div class="reco-icon" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #3b82f6;">🎬</div>
+        <h4>فيديو تعريفي</h4>
+        <p>فيديو 60-90 ثانية يعرّف بالمؤسسة — المصنع، الفريق، المشاريع — يتنشر في كل المنصات</p>
+        <div class="reco-benefit-tag">💡 الفيديو يوصل ويقنع أسرع من أي محتوى ثاني</div>
+      </div>
+
+      <div class="reco-card reveal reveal-delay-4">
+        <div class="reco-icon" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #8b5cf6;">📲</div>
+        <h4>QR Code ذكي</h4>
+        <p>كود تحطه على الكرت، الملصقات، والمشاريع — يوجّه العميل مباشرة لملف إقناع الرقمي</p>
+        <div class="reco-benefit-tag">💡 العميل يمسح الكود ← يوصل لكل شيء فوراً</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     12. FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <h3 class="reveal">جاهزين نبني المستقبل الرقمي لإقناع</h3>
+    <p class="footer-company reveal reveal-delay-1">BLTech Solutions</p>
+    <p class="footer-company reveal reveal-delay-2" style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">باسم — المدير التقني | جدة، السعودية</p>
+    <p class="footer-copy reveal reveal-delay-3">© 2026 BLTech Solutions — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  // ─── Intersection Observer for reveal animations ───
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  // ─── Sticky Nav ───
+  var stickyNav = document.getElementById('stickyNav');
+  var heroSection = document.getElementById('hero');
+  var lastScrollY = 0;
+
+  function handleScroll() {
+    var scrollY = window.scrollY;
+    var heroBottom = heroSection.offsetTop + heroSection.offsetHeight - 100;
+
+    if (scrollY > heroBottom) {
+      stickyNav.classList.add('visible');
+    } else {
+      stickyNav.classList.remove('visible');
+    }
+
+    lastScrollY = scrollY;
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // ─── Active nav link on scroll ───
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-link');
+
+  function updateActiveNav() {
+    var scrollY = window.scrollY + 120;
+
+    sections.forEach(function(section) {
+      var top = section.offsetTop;
+      var height = section.offsetHeight;
+      var id = section.getAttribute('id');
+
+      if (scrollY >= top && scrollY < top + height) {
+        navLinks.forEach(function(link) {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+  // ─── Smooth scroll for nav links ───
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ─── Chip hover ripple ───
+  document.querySelectorAll('.hero-chip').forEach(function(chip, i) {
+    chip.style.animationDelay = (1 + i * 0.05) + 's';
+  });
+
+})();
+</script>
+</body>
+</html>
